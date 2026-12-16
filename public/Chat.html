@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Chat Page</title>
+        <link rel="stylesheet" type="text/css" href="global.css">
+        <link rel="stylesheet" type="text/css" href="Chat.css">
+    </head>
+    
+    <body>
+        <script type="text/javascript" src="Chat.js" defer></script>
+        <div class="header">
+            <h1>Chat Page</h1>
+        </div>
+
+        <ul type="nav">
+            <li type="navOption">
+                <a class="navlink" href="Lobby.html">Lobby</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="Chat.html">Chat</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="WorldMap.html">World Map</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="About.html">About</a>
+            </li>
+        </ul>
+
+        <div class="container">
+            <div id="infoBar">
+                <div id="userinfo"></div>
+            </div>
+
+            <div id="messagesContainer">
+                
+            </div>
+
+            <div>
+                <form id="messageForm">
+                    <input type="text" id="messageInput">
+                    <button type="submit" id="sendMessage">Send</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>The more u chat, the less u fear.</h3>
+        </div>
+
+        <iframe id="iframe" name="iframe" style="display:none;"></iframe>
+    </body>
+
+</html>

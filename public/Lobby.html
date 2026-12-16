@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Lobby Page</title>
+        <link rel="stylesheet" type="text/css" href="global.css">
+        <link rel="stylesheet" type="text/css" href="Lobby.css">
+    </head>
+    
+    <body>
+        <script type="text/javascript" src="Lobby.js" defer></script>
+        <div class="header">
+            <h1>Lobby Page</h1>
+        </div>
+
+        <ul type="nav">
+            <li type="navOption">
+                <a class="navlink" href="Lobby.html">Lobby</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="Chat.html">Chat</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="WorldMap.html">World Map</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="About.html">About</a>
+            </li>
+        </ul>
+
+        <div class="container">
+            <div class="column block"></div>
+
+            <div class="column chatting">
+                <h2>Public Chatting</h2>
+                <div id="chatList"></div>
+            </div>
+
+            <div class="column list">
+                <h2>Friend List</h2>
+                <div id="friendList"></div>
+                
+                <h2>Character List</h2>
+                <div id="characterList"></div>
+            </div>
+
+            <div class="column block"></div>
+        </div>
+
+        <div class="footer">
+            <h3>The more u chat, the less u fear.</h3>
+        </div>
+
+        <iframe id="iframe" name="iframe" style="display:none;"></iframe>
+    </body>
+
+</html>

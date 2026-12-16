@@ -1,0 +1,30 @@
+/* left and right padding */
+.column {
+    float: left;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.column.chatting {
+    width: 70%;
+    height: 100%;
+    background-color: rgb(209, 200, 192);
+    color: aliceblue;
+    float: left;
+}
+
+.column.list {
+    width: 30%;
+    height: 100%;
+    background-color: rgb(56, 51, 48);
+    color: aliceblue;
+    align-self: self-end;
+    float: right;
+}
+
+input[id=name] {
+    width: auto;
+}
+
+input[id=name]:focus {
+    width: 400pt;
+}
