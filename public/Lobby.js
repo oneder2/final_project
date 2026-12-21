@@ -12,36 +12,72 @@ async function loadCharacterData() {
         table.setAttribute('id', 'characterTable');
         const tableRow = document.createElement('tr');
 
+        const tableHeadingAvatar = document.createElement('th');
+        tableHeadingAvatar.innerHTML = 'Avatar';
+
         const tableHeadingName = document.createElement('th');
         tableHeadingName.innerHTML = 'Username';
         
         const tableHeadingCountry = document.createElement('th');
         tableHeadingCountry.innerHTML = 'Country';
 
+        const tableHeadingAddButton = document.createElement('th');
+        tableHeadingAddButton.innerHTML = 'Add';
         
+        tableRow.appendChild(tableHeadingAvatar);
         tableRow.appendChild(tableHeadingName);
         tableRow.appendChild(tableHeadingCountry);
+        tableRow.appendChild(tableHeadingAddButton);
 
         table.appendChild(tableRow);
 
         // Add Data to the table
         resultJson["results"].forEach((character) => {
             const customerTableRow = document.createElement('tr');
+            const customerAvatar = document.createElement('td');
             const customerTableName = document.createElement('td');
             const customerTableCountry = document.createElement('td');
+            const customerTableButtonContainer = document.createElement('td');
 
-            const userName = character["login"]["username"];
-            const country = character["location"]["country"];
-            
+            const uuid = character.login.uuid;
+            const userName = character.login.username;
+            const country = character.location.country;
             customerTableCountry.innerHTML = country;
+
+            const customerTableButton = document.createElement('button');
+            customerTableButton.textContent = "+"
+            customerTableButton.addEventListener('click', async function () {
+                  await fetch(`/api/characters`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        uuid: uuid,
+                        username: userName,
+                        country: country,
+                    }),
+                    headers: {
+                    'content-type': 'application/json',
+                    },
+                }).then((result) => result.json());
+
+                loadSavedCharacters();
+            })
+            customerTableButtonContainer.appendChild(customerTableButton);
             
             const userChatLink = document.createElement('a');
             userChatLink.innerHTML = userName;
             userChatLink.href = `Chat.html?id=${character.login.uuid}&username=${character.login.username}&country=${character.location.country}`;
             customerTableName.appendChild(userChatLink);
+
+            const userAvatar = document.createElement('canvas');
+            userAvatar.height = 32;
+            userAvatar.width = 32;
+            jdenticon.update(userAvatar, uuid);
+            customerAvatar.appendChild(userAvatar);
             
+            customerTableRow.appendChild(customerAvatar);
             customerTableRow.appendChild(customerTableName);
             customerTableRow.appendChild(customerTableCountry);
+            customerTableRow.appendChild(customerTableButtonContainer);
 
             table.appendChild(customerTableRow);
         });
@@ -86,28 +122,36 @@ async function loadMessageData() {
 }
 
 async function loadSavedCharacters() {
-  await fetch('/api/characters', method="get")
+    await fetch('/api/auth/anonymous', {
+        method: 'POST'
+    })
+
+    await fetch('/api/characters')
     .then((result) => result.json())
     .then((resultJson) => {
         const table = document.createElement('table');
         table.setAttribute('id', 'friendTable');
         const tableRow = document.createElement('tr');
 
+        const tableHeadingAvatar = document.createElement('th');
+        tableHeadingAvatar.innerHTML = 'Avatar';
+
         const tableHeadingName = document.createElement('th');
         tableHeadingName.innerHTML = 'Username';
         
         const tableHeadingCountry = document.createElement('th');
         tableHeadingCountry.innerHTML = 'Country';
-
         
+        tableRow.appendChild(tableHeadingAvatar);
         tableRow.appendChild(tableHeadingName);
         tableRow.appendChild(tableHeadingCountry);
 
         table.appendChild(tableRow);
 
         // Add Data to the table
-        resultJson["results"].forEach((character) => {
+        resultJson.forEach((character) => {
             const customerTableRow = document.createElement('tr');
+            const customerTableAvatar = document.createElement('td');
             const customerTableName = document.createElement('td');
             const customerTableCountry = document.createElement('td');
 
@@ -118,10 +162,17 @@ async function loadSavedCharacters() {
             customerTableCountry.innerHTML = country;
             
             const userChatLink = document.createElement('a');
-            userChatLink.innerHTML = userName;
-            userChatLink.href = `Chat.html?id=${character.login.uuid}&username=${character.login.username}&country=${character.location.country}`;
+            userChatLink.innerHTML = username;
+            userChatLink.href = `Chat.html?id=${uuid}&username=${username}&country=${country}`;
             customerTableName.appendChild(userChatLink);
+
+            const userAvatar = document.createElement('canvas');
+            userAvatar.height = 32;
+            userAvatar.width = 32;
+            jdenticon.update(userAvatar, uuid);
+            customerTableAvatar.appendChild(userAvatar);
             
+            customerTableRow.appendChild(customerTableAvatar);
             customerTableRow.appendChild(customerTableName);
             customerTableRow.appendChild(customerTableCountry);
 
