@@ -1,12 +1,13 @@
 # Back to 2003, online chatting simulation
 
 [Developer Manual](#developer-manual)
+[Database Design](docs/database.md)
 
 ## Project description
 
 This is a UMD student campus homework for INST377, fall 2026 semester!
 
-The project is aimming to realize the chatting experience you might have in 2003 online chatting website. Users can simulate the interaction with the 
+The project is aiming to realize the chatting experience you might have in 2003 online chatting website. Users can simulate the interaction with the generated characters, and feel the atmosphere at the beginning of 21 century, when the network just appear!
 
 It based on javascript, Express framework, and used open api services including Random User Generator, Advice Slip API.
 
@@ -18,7 +19,7 @@ It based on javascript, Express framework, and used open api services including 
 
 3. UUID-based Avatar Generation: Generate unique avatar to each characters by UUID.
 
-4. Persistent Friend List: Persistify the friend list that users pick.
+4. Persistent Friend List: Save the friend list that users pick.
 
 5. Private Chat Interface(TODO): Simulate the private chat between the user and the character.
 
@@ -32,7 +33,7 @@ Access link: https://finalproject-five-steel.vercel.app/
 
 ## Target Browsers
 
-|  |  |
+| Browser | Platform |
 |---|---|
 | Google Chrome | Desktop |
 | Microsoft Edge | Desktop |
@@ -42,7 +43,7 @@ Access link: https://finalproject-five-steel.vercel.app/
 
 ### Installation
 
-##### Environment require:
+##### Prerequisites:
 
 - Node.js
 - npm
@@ -64,10 +65,14 @@ cd final_project
 npm install
 ```
 
-### Envirounment Variables
+### Environment Variables
 
-- SUPABASE_URL: Supabase project URL
-- SUPABASE_KEY: Supabase publishable API key
+Create ```.env``` file to store environment variable
+
+| Variable Name | Usage |
+|---|---|
+| SUPABASE_URL | Supabase project URL |
+| SUPABASE_KEY | Supabase publishable API key |
 
 ### Running the Application
 
@@ -93,16 +98,16 @@ then http://localhost:3000
 | Method | Endpoint | Function | Request Body |
 |---|---|---|---|
 | GET | / | Load the Menu(Lobby Page) | \ |
-| POST | /api/auth/anonymous | Create or restore anoymous identity | \ |
+| POST | /api/auth/anonymous | Create or restore anonymous identity | \ |
 | GET | /api/characters/random | Access 10 random characters from Random User API | \ |
-| GET | /api/message/random | Access random "advices" from Advice Slip API as the first sentence in public chatting room | \ |
+| GET | /api/message/random | Access random "advice" from Advice Slip API as the first sentence in public chatting room | \ |
 | POST | /api/characters | Save the simulated characters as friends | uuid、username、country |
 | GET | /api/characters | Access the character current user stored as friend | \ |
-| POST | /api/messages (TODO) | Save the chatting message | uuid、content |
+| POST | /api/messages (TODO) | Realized the local message sending and page transfer, however to be reazlie the feature of chatting message saving | uuid、content |
 
 ### Known Bugs and Limitations
-- Add same character may lead to prime key confliction
-- May not restore anoymous identity after refresh cookie
+- Add same character may lead to primary key conflict
+- May not restore anonymous identity after refresh cookie
 - Message is not yet stored to database
 - Limited by reliability of the third-party API
 - Mainly designed to desktop end user.
